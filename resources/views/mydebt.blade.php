@@ -9,12 +9,12 @@
     <div class="pt-4 w-full max-w-6xl">
 
         <h1 class="text-3xl font-bold text-yellow-500 my-3 text-center"><a href="/mobile">↩</a> {{ __('messages.debts') }}</h1>
-        <h2 class="text-2xl font-bold text-yellow-500 my-3 text-center">{{ $clientName ?? "-"}}</h2>
+        <h2 class="text-2xl font-bold text-yellow-500 my-3 text-center">{{ $clientName ?? "-"}}<a href="/myDebt?changeName=true">✏️</a></h2>
         <br />
         <div class="mx-auto max-w-screen-lg">
             <p class="text-center text-2xl">{{ __('messages.total') }} - <span
                     class="text-lg text-red-300 debt-value">&euro; {{ $totalDebt ?? "-" }}</span></p>
-            <div class="p-4 text-gray-300">
+            <div class="pt-4 text-gray-300">
                 <form method="post" action="{{ route('updateDebts') }}" accept-charset="UTF-8" class="overflow-x-auto">
                 {{ csrf_field() }}
                     <table class="min-w-full text-center table-auto border-separate border-spacing-0 bg-zinc-700 shadow-lg">

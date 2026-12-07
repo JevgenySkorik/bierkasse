@@ -92,7 +92,7 @@ class AdminController extends Controller
     {
         $debt = 0;
         $debts = [];
-        if (Cookie::has('clientName')) {
+        if (Cookie::has('clientName') && $request->changeName != 'true') {
             $client = name::where('name', Cookie::get('clientName'))->first();
             if ($client) {
                 $journalEntries = journal::with('product:id,name')
