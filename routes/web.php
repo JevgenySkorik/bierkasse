@@ -17,7 +17,6 @@ Route::middleware(LanguageMiddleware::class)->group(function () {
     Route::get('/journal', [AdminController::class, 'journal'])->middleware('auth')->name('journal');
     Route::get('/products', [AdminController::class, 'products'])->middleware('auth')->name('products');
     Route::get('/debts', [AdminController::class, 'debts'])->middleware('auth')->name('debts');
-    Route::get('/balances', [AdminController::class, 'balances'])->middleware('auth')->name('balances');
     Route::get('/exportProducts', [AdminController::class, 'exportProducts'])->name('exportProducts');
     Route::get('/exportJournal', [AdminController::class, 'exportJournal'])->name('exportJournal');
 
@@ -25,7 +24,6 @@ Route::middleware(LanguageMiddleware::class)->group(function () {
     Route::post('/addProductEntry', [JournalController::class, 'addProductEntry'])->name('addProductEntry');
     Route::post('/updateJournalEntries', [JournalController::class, 'updateJournalEntries'])->name('updateJournalEntries');
     Route::post('/updateProductEntries', [JournalController::class, 'updateProductEntries'])->name('updateProductEntries');
-    Route::post('/updateBalances', [JournalController::class, 'updateBalances'])->middleware('auth')->name('updateBalances');
     Route::post('/addName', [JournalController::class, 'addName'])->middleware('auth')->name('addName');
     Route::post('/updateDebts', [JournalController::class, 'updateDebts'])->name('updateDebts');
     Route::post('/login', [AdminController::class, 'authenticate'])->name('authenticate');

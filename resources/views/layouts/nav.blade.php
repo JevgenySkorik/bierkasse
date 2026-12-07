@@ -33,10 +33,6 @@
                         class="block py-2 px-3 text-white hover:text-yellow-500 rounded md:p-0">{{ __('messages.debts') }}</a>
                 </li>
                 <li>
-                    <a href="{{ route('balances') }}"
-                        class="block py-2 px-3 text-white hover:text-yellow-500 rounded md:p-0">{{ __('messages.balances') }}</a>
-                </li>
-                <li>
                     <a href="{{ route('exportJournal') }}"
                         class="block py-2 px-3 text-green-500 hover:text-green-400 rounded md:p-0">{{ __('messages.export_j') }}</a>
                 </li>

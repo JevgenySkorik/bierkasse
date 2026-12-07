@@ -39,12 +39,10 @@ class JournalController extends Controller
                 $preselectedProds[] = $preSelected;
             }
         }
-        $balance = 0;
         $debt = 0;
         if (Cookie::has('clientName')) {
             $client = name::where('name', Cookie::get('clientName'))->first();
             if ($client !== null) {
-                $balance = name::where('name', Cookie::get('clientName'))->first()->balance;
                 $debt = 0;
                 $journalEntries = journal::where('method', 'Debt')->where('name', $client->name)->get();
                 foreach ($journalEntries as $journalEntry) {
@@ -53,20 +51,18 @@ class JournalController extends Controller
             }
         } else {
             $debt = "-";
-            $balance = "-";
         }
         return view('mobile', [
             'products' => product::all(),
             'preselectedProds' => $preselectedProds,
             'clientName' => $request->cookie('clientName', ''),
-            'balance' => "€ " . $balance,
             'debt' => "€ " . $debt
         ]);
     }
 
     public function addJournalEntry(Request $request): RedirectResponse
     {
-        $clientName = explode(' (', $request->name)[0]; //Split client's balance from name
+        $clientName = $request->name;
         if (isset($request['isMobile'])) {
             Cookie::queue('clientName', $clientName, 60 * 9999);
         }
@@ -87,7 +83,6 @@ class JournalController extends Controller
         ]);
 
         $nameEntry = name::where('name', $clientName)->first();
-        $currentBalance = $nameEntry->balance;
 
         foreach ($products as $index => $product) {
             $productParts = explode('|', $product);
@@ -114,21 +109,12 @@ class JournalController extends Controller
             $newJournalEntry->method = $request->method;
             $subTotal = $productPrice * $amounts[$index];
 
-            // Deduct payment from client's balance, if it is sufficient
-            if ($request->method == 'Deposit' && $currentBalance >= $subTotal) {
-                $currentBalance -= $subTotal;
-                $newJournalEntry->method = 'Deposit';
-            } elseif ($request->method == 'Deposit' && $currentBalance < $subTotal) {
-                $newJournalEntry->method = 'Debt';
-            }
             $newJournalEntry->total = $subTotal;
             $newJournalEntry->notes = $request->notes;
 
             $newJournalEntry->save();
         }
 
-        $nameEntry->balance = $currentBalance;
-        $nameEntry->save();
         if (isset($request['isMobile'])) {
             return redirect('/mobile');
         }
@@ -220,31 +206,5 @@ class JournalController extends Controller
     }
 
 
-    public function updateBalances(Request $request): RedirectResponse
-    {
-        foreach ($request->entries as $index => $entry) {
-            $nameEntry = name::find($index);
-            if (isset($entry['withdraw'])) {
-                $nameEntry->balance = 0;
-            } elseif ($entry['refillWith'] > 0) {
-                $nameEntry->balance = $nameEntry->balance + $entry['refillWith'];
-            }
-            $nameEntry->save();
-        }
-        session()->flash('success', __('messages.balance_upd'));
-        return redirect('balances');
-    }
-
-    public function addName(Request $request): RedirectResponse
-    {
-        $nameExists = name::where('name', $request->name)->exists();
-        if (!$nameExists) {
-            $newName = new name;
-            $newName->name = $request->name;
-            $newName->balance = $request->balance;
-            $newName->save();
-        }
-        return redirect('balances');
-    }
 }
 

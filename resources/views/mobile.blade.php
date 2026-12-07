@@ -18,8 +18,7 @@
             </form>
         </div>
     </div>
-    <div class="w-full max-w-6xl flex flex-row justify-between space-x-4 p-4">
-        <div class="flex-initial text-l text-green-500">{{ __('messages.balance') }} : {{$balance}}</div>
+    <div class="w-full max-w-6xl flex flex-row justify-end space-x-4 p-4">
         <div class="flex-initial text-l text-red-500 underline"><a href="{{ route('myDebt') }}">{{ __('messages.debt') }} :
                 {{$debt}}</a>
         </div>
@@ -58,7 +57,6 @@
                                 <select name="method" required class="bg-zinc-600 text-gray-200 w-full p-2 rounded">
                                     <option value="Cash">{{ __('messages.cash') }}</option>
                                     <option value="Debt">{{ __('messages.debt') }}</option>
-                                    <option value="Deposit">{{ __('messages.deposit') }}</option>
                                 </select>
                             </td>
                         </tr>

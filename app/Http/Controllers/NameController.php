@@ -13,10 +13,9 @@ class NameController extends Controller
         $query = $request->get('query');
 
         $names = name::where('name', 'LIKE', "%{$query}%")
-            ->get(['name', 'balance'])
+            ->get('name')
             ->map(function ($item) {
-                $fmt = number_format($item->balance, 1);
-                return "{$item->name} (€$fmt)";
+                return $item->name;
             });
         return response()->json($names);
     }
