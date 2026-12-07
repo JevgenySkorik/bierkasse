@@ -62,10 +62,6 @@ class AdminController extends Controller
         ]);
     }
 
-    public function balances()
-    {
-        return view('balances', ['names' => name::orderBy('id', 'DESC')->paginate(10)]);
-    }
 
     public function debts()
     {
