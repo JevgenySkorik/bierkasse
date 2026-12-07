@@ -35,10 +35,10 @@
                                 </svg>
                             </div>
                         </summary>
-                        <div class="border-t border-t-stone-100 dark:border-t-stone-700 p-4 text-gray-300">
+                        <div class="border-t border-t-stone-100 dark:border-t-stone-700 text-gray-300 rounded-lg">
                             <form method="post" action="{{ route('updateDebts') }}" accept-charset="UTF-8">
                                 {{ csrf_field() }}
-                                <table class="min-w-full text-center table-auto bg-zinc-700 shadow-lg rounded-lg">
+                                <table class="min-w-full text-center table-auto bg-zinc-700 shadow-lg">
                                     <thead>
                                         <tr class="bg-yellow-600 text-gray-100">
                                             <th class="py-3 px-4 text-center">{{ __('messages.date') }}</th>

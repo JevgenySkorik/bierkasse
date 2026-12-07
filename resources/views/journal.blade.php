@@ -22,7 +22,7 @@
             </div>
         </div>
         <!-- Dashboard Table -->
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto rounded-lg ">
             <form method="post" action="{{ route('updateJournalEntries') }}" accept-charset="UTF-8">
                 {{ csrf_field() }}
                 <table class="min-w-full table-auto bg-zinc-700 shadow-lg rounded-lg">

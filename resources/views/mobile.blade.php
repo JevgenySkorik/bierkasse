@@ -26,13 +26,13 @@
     </div>
     @include('layouts.alerts')
 
-    <div class="w-full max-w-6xl" id="content">
+    <div class="w-full max-w-6xl pt-4" id="content">
         <!-- Table -->
         <div class="overflow-x-auto">
             <form method="post" action="{{ route('addJournalEntry') }}" accept-charset="UTF-8">
                 {{ csrf_field() }}
                 <input type="checkbox" style="display: none" name="isMobile" checked>
-                <table class="min-w-full table-auto bg-zinc-700 shadow-lg rounded-lg text-l">
+                <table class="min-w-full table-auto bg-zinc-700 shadow-lg text-l">
                     <thead>
                         <tr class="bg-yellow-600 text-gray-100">
                             <th id="total" class="py-3 px-4 text-2xl text-center"></th>

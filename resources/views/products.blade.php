@@ -49,10 +49,10 @@
             </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto rounded-lg">
             <form method="post" action="{{ route('updateProductEntries') }}" accept-charset="UTF-8">
                 {{ csrf_field() }}
-                <table class="min-w-full table-auto bg-zinc-700 shadow-lg rounded-lg">
+                <table class="min-w-full table-auto bg-zinc-700 shadow-lg">
                     <thead>
                         <tr class="bg-yellow-600 text-gray-100">
                             <th class="py-3 px-4 text-center">{{ __('messages.pr_name') }}</th>
